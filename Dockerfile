@@ -9,8 +9,8 @@ COPY package*.json ./
 COPY pnpm-lock.yaml ./
 COPY pnpm-workspace.yaml ./
 
-# install pnpm via corepack (built into Node 26, properly runs pnpm setup scripts)
-RUN corepack enable && corepack prepare pnpm@12.26.0 --activate
+# install pnpm (node 25+ no longer comes with corepack by default)
+RUN npm install -g pnpm@12.26.0
 
 # install project dependencies
 RUN pnpm install

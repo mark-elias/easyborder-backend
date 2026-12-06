@@ -1,5 +1,5 @@
-# start with node 24 with alpine linux (lightweight)
-FROM node:24-alpine
+# start with node 26 with alpine linux (lightweight)
+FROM node:26-alpine
 
 # set working directory inside container
 WORKDIR /app
@@ -9,8 +9,8 @@ COPY package*.json ./
 COPY pnpm-lock.yaml ./
 COPY pnpm-workspace.yaml ./
 
-# install pnpm via corepack (built into Node 24, properly runs pnpm setup scripts)
-RUN corepack enable && corepack prepare pnpm@12.16.1 --activate
+# install pnpm via corepack (built into Node 26, properly runs pnpm setup scripts)
+RUN corepack enable && corepack prepare pnpm@12.26.0 --activate
 
 # install project dependencies
 RUN pnpm install

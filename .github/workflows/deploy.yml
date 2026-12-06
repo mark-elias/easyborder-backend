@@ -21,8 +21,9 @@ jobs:
 
     - name: Setup Node
       uses: actions/setup-node@v4
+      # read the version from .nvmrc so the two can't drift apart
       with:
-        node-version: 24
+        node-version-file: .nvmrc
         cache: pnpm
 
     - name: Install dependencies

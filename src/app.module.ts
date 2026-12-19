@@ -3,7 +3,10 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 // for environment variables
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+// Observe
+import { createObserveModule } from '@nestjs/observe';
+export const { ObserveModule, ObserveInstrument } = createObserveModule();
 // for postgreSQL
 import { DrizzleModule } from './db/drizzle.module';
 // rate limiting
@@ -22,6 +25,15 @@ import { PostsModule } from './posts/posts.module';
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: `.env.${process.env.NODE_ENV || 'development'}`,
+    }),
+    ObserveModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        appKey: configService.get('OBSERVE_APP_KEY'),
+        appSecret: configService.get('OBSERVE_APP_SECRET'),
+        serviceId: 'easyborder-backend',
+      }),
     }),
     DrizzleModule,
     ThrottlerModule.forRoot([

@@ -65,3 +65,5 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 vitest.config.js
 vitest.config.d.ts
 vitest.config.js.map
+
+.kiro/
